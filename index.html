@@ -257,7 +257,7 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
 </section>
 
 <section class="view" data-view="media">
-<div class="wrap"><div class="ph"><img src="img/orb.jpg" alt=""><div class="bar"><b>KIOO</b><span>Média</span></div><div class="in"><h1 class="dsp">Voix, marques<br>et projets.</h1><p>Le podcast, les marques portées par l'équipe et les réalisations web.</p></div></div></div>
+<div class="wrap"><div class="ph"><img src="img/orb.jpg" alt=""><div class="bar"><b>KIOO</b><span>Média</span></div><div class="in"><h1 class="dsp">Voix, marques<br>et projets.</h1><p>Le podcast, les marques et les solutions portées par l'équipe.</p></div></div></div>
 <style>
 .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:clamp(56px,7vw,96px) 0 22px}
 .mh h2{font-size:clamp(30px,4.2vw,58px)}
@@ -336,9 +336,6 @@ a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
   <div class="mh"><div><span class="lab" style="background:#0A35D6">Application</span><h2 class="dsp" style="margin-top:12px">Anza.</h2><p>L'application des entrepreneurs, conçue par l'équipe.</p></div></div>
   <a class="pump rv" href="https://www.anza.website/" target="_blank" rel="noopener"><img src="img/prism.jpg" alt=""><div class="in"><div><span class="lab" style="background:#0A35D6">Solution KIOO</span><h3>Anza</h3><p>Charte, bio, page de présentation, séquenceur de stories et outils pour démarrer.</p></div><span class="circ"><svg><use href="#arw"/></svg></span></div></a>
 
-  <div class="mh"><div><span class="lab">Web</span><h2 class="dsp" style="margin-top:12px">Sites réalisés.</h2><p>Une sélection des sites livrés par l'équipe.</p></div></div>
-  <div class="webs" id="webs"></div>
-  <div class="also" id="also"></div>
   <div style="height:90px"></div>
 </div>
 </section>
@@ -465,12 +462,6 @@ const SV=[
 {t:'Podcast et contenus audio',l:'Audio',d:'Du concept à la diffusion, avec l\'expérience de Pump, le podcast de l\'équipe.',i:'orb.jpg',x:['Concept','Captation','Montage','Habillage sonore','Diffusion','Extraits vidéo']}
 ];
 const PUMP=[];
-const WB=[
-{n:'SAUTI Studio',d:'Studio de marque entre Paris et Abidjan',i:'web-sautistudio.jpg',u:'https://sekou2206.github.io/SAUTIFLAT/'},
-{n:'Lolashark',d:'Grillz sur mesure, expérience 3D',i:'web-lolashark.jpg',u:'https://sekou2206.github.io/lolashark/'},
-{n:'Bellelux Hair',d:'Perruques et bijoux en ligne',i:'web-bellelux.jpg',u:'https://sekou2206.github.io/BELLELUXHAIR/'}
-];
-const AL=[['Clevart','https://www.clevart.online/'],['Ascenda','https://ascenda-management.com/'],['Dimitri Dollou','https://www.dimitridollou.com/'],['Kolo','https://www.koloaccessories.com'],['Kùkùé','https://kukueci.com/'],['Arkiva','https://arkivadigital.com/'],['SAUTI','https://sekou2206.github.io/SAU/']];
 const TM=[
 {id:'sekou',n:'Sekou Camara',ini:'',photo:1,i:'sekou.jpg',l:'Web et tech',h:'Fondateur de SC Project',
 a:'Il a commencé en Côte d\'Ivoire en vendant des sites web. Aujourd\'hui, il conçoit des sites, des identités et des automatisations pour des marques en Afrique, en Europe et en Amérique.',
@@ -487,10 +478,8 @@ k:[['Instagram DOY','https://www.instagram.com/doy.officiel/'],['DOY Formation',
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 $('#svcList').innerHTML=SV.map((s,k)=>`<div class="pnl rv"><div class="bar"><b>KIOO</b><span>${esc(s.l)}</span></div><div class="split${k%2?' rev':''}"><div class="paper"><div><span class="lab">${esc(s.l)}</span><h3>${esc(s.t)}</h3><p style="margin-top:12px">${esc(s.d)}</p></div><ul>${s.x.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="#contact" data-pick="${esc(s.t)}">Demander ce service<span class="ar"><svg><use href="#arw"/></svg></span></a></div><div class="pic"><img src="img/${s.i}" alt="" loading="lazy"></div></div></div>`).join('');
-$('#webs').innerHTML=WB.map(w=>`<a class="web rv" href="${esc(w.u)}" target="_blank" rel="noopener"><div class="shot"><img src="img/${w.i}" alt="Page d'accueil du site ${esc(w.n)}" loading="lazy"></div><div class="m"><div><h3>${esc(w.n)}</h3><p>${esc(w.d)}</p></div>${AR}</div></a>`).join('');
 $('#eps').innerHTML=PUMP.map(v=>`<a class="ep" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"></div><h3>${esc(v.t)}</h3></a>`).join('');
 if(/claude|anthropic/.test(location.hostname)){const f=document.querySelector('.pv iframe');if(f)f.remove()}
-$('#also').innerHTML=AL.map(a=>`<a href="${esc(a[1])}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('');
 $('#homeServices').innerHTML=SV.map((v,k)=>`<a class="sc rv" href="#services"><img src="img/${v.i}" alt="" loading="lazy"><div class="top"><span class="lab">${esc(v.l)}</span><span class="n">${k+1<10?'0'+(k+1):k+1}</span></div><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div><h3>${esc(v.t)}</h3><p>${esc(v.d.split(' : ')[0].split('.')[0])}</p></div>${AR}</div></a>`).join('');
 const mem=m=>m.soon?`<div class="mem rv soon"><img src="img/${m.i}" alt="" loading="lazy"><span class="bt"><span><span class="nm">${esc(m.n)}</span><span class="rl">${esc(m.h)}</span></span></span></div>`:`<button type="button" class="mem rv" data-id="${m.id}"><img src="img/${m.i}" alt="" loading="lazy"><span class="ini">${esc(m.ini)}</span><span class="bt"><span><span class="nm">${esc(m.n)}</span><span class="rl">${esc(m.h)}</span></span>${AR}</span></button>`;
 $('#homeTeam').innerHTML=TM.map(mem).join('');
