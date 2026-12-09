@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIOO Agence créative</title>
+<meta name="claude:search" content="Site de KIOO, agence créative : services, médias, équipe de cinq membres avec un CV par personne et contact. Fond gris foncé, panneaux arrondis façon présentation de marque, photos de mode et images de lumière, et un hero où le logo KIOO est rempli de couleurs en mouvement. Un site d'agence de création, de communication et de mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#18181b;--pn:#212125;--pn2:#2a2a2f;--paper:#ECE9E3;--ink:#F3F0EA;--mute:#9d9992;--dim:#6f6c67;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.16);--red:#C8161D;--r:30px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(12px,2.4vw,28px)}
+.dsp{font-weight:300;text-transform:uppercase;letter-spacing:-.025em;line-height:.98;text-wrap:balance}
+.lab{display:inline-flex;align-items:center;height:28px;padding:0 13px;border-radius:999px;background:var(--red);color:#fff;font-size:12.5px;font-weight:500;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#151515;font-size:13px;font-weight:500;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:16px;height:54px;padding:0 7px 0 24px;border-radius:999px;background:var(--paper);color:#121212;font:500 15px Poppins,sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn .ar{width:40px;height:40px;border-radius:50%;background:#121212;color:var(--paper);display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn:hover .ar{transform:rotate(-45deg)}
+.btn.out{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.out .ar{background:var(--paper);color:#121212}
+.ar svg{width:16px;height:16px}
+.circ{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);color:#121212;display:grid;place-items:center;flex:none;transition:transform .35s}
+a:hover .circ,button:hover .circ{transform:rotate(-45deg)}
+.circ svg{width:17px;height:17px}
+:focus-visible{outline:2px solid #2BB4F2;outline-offset:3px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8161D"/><stop offset=".22" stop-color="#F2541B"/><stop offset=".42" stop-color="#FFC21A"/><stop offset=".58" stop-color="#F6F1E7"/><stop offset=".76" stop-color="#2BB4F2"/><stop offset="1" stop-color="#0A35D6"/></linearGradient><symbol id="cap" viewBox="0 0 72 150"><rect x="2.5" y="2.5" width="67" height="145" rx="33.5" fill="url(#gk)"/><circle cx="36" cy="44" r="20" fill="#18181b"/><circle cx="36" cy="106" r="18" fill="none" stroke="#18181b" stroke-width="5"/></symbol><symbol id="arw" viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
+
+<style>
+.nav{position:fixed;top:12px;left:0;right:0;z-index:50;pointer-events:none}
+.nav .in{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px;padding:0 8px 0 20px;border-radius:999px;background:rgba(33,33,37,.78);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.3)}
+.logo{display:flex;align-items:center;gap:10px;font:900 19px Unbounded,sans-serif;letter-spacing:-.03em}
+.logo svg{width:15px;height:31px}
+.links{display:flex;gap:2px}
+.links a{padding:9px 16px;border-radius:999px;font-size:14.5px;color:var(--mute);transition:color .3s,background .3s}
+.links a:hover{color:var(--ink)}
+.links a.on{color:#121212;background:var(--paper)}
+.nav .btn{height:46px;font-size:14px;padding-left:20px}
+.nav .btn .ar{width:34px;height:34px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--paper);color:#121212;cursor:pointer;place-items:center}
+@media(max-width:900px){.links{position:absolute;top:70px;left:clamp(12px,2.4vw,28px);right:clamp(12px,2.4vw,28px);flex-direction:column;padding:10px;border-radius:26px;background:rgba(33,33,37,.97);border:1px solid var(--line);display:none}.links.open{display:flex}.links a{padding:15px 18px;font-size:17px}.burger{display:grid}.nav .btn{display:none}}
+</style>
+<header class="nav"><div class="wrap"><div class="in">
+  <a class="logo" href="#accueil" aria-label="KIOO accueil"><svg aria-hidden="true"><use href="#cap"/></svg>KIOO</a>
+  <nav class="links" id="links" aria-label="Navigation principale">
+    <a href="#accueil" data-v="accueil">Accueil</a><a href="#services" data-v="services">Services</a><a href="#media" data-v="media">Média</a><a href="#equipe" data-v="equipe">Équipe</a><a href="#contact" data-v="contact">Contact</a>
+  </nav>
+  <a class="btn" href="#contact">Parlons projet<span class="ar"><svg><use href="#arw"/></svg></span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16"/></svg></button>
+</div></div></header>
+
+<main>
+<section class="view" data-view="accueil">
+
+<style>
+.hero{position:relative;margin-top:86px;height:clamp(560px,86svh,900px);border-radius:var(--r);overflow:hidden;background:#1e1e21;border:1px solid var(--line);isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.bar{display:flex;justify-content:space-between;gap:12px;padding:16px 24px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.bar b{font-weight:500;color:var(--ink);letter-spacing:.14em}
+.hero .bar{position:absolute;top:0;left:0;right:0;background:rgba(24,24,27,.35);backdrop-filter:blur(8px)}
+.hb{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,3vw,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hb h1{font-size:clamp(30px,4.4vw,62px);max-width:15ch}
+.hb .side{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.hb .tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tab{position:absolute;right:0;top:50%;translate:0 -50%;width:60px;height:210px;border-radius:30px 0 0 30px;background:var(--paper);display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px}
+.tab .circ{background:#121212;color:var(--paper)}
+@media(max-width:700px){.hero{height:auto;min-height:calc(100svh - 100px)}.hb{position:relative;padding-top:58vh}.hb .side{align-items:flex-start}.hb .tags{justify-content:flex-start}.tab{display:none}.bar span:last-child{display:none}}
+</style>
+<div class="wrap">
+  <div class="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="bar"><b>KIOO</b><span>Image · Web · Stratégie</span></div>
+    <a class="tab" href="#services" aria-label="Voir les services"><span class="circ"><svg><use href="#arw"/></svg></span></a>
+    <div class="hb">
+      <h1 class="dsp"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">KIOO, agence créative. </span>On ne crée pas votre image. On la révèle.</h1>
+      <div class="side">
+        <div class="tags"><span class="chip">Image</span><span class="chip">Identité</span><span class="chip">Web</span><span class="chip">Stratégie</span></div>
+        <a class="btn" href="#contact">Démarrer un projet<span class="ar"><svg><use href="#arw"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;padding:clamp(70px,9vw,130px) 0 clamp(40px,5vw,70px)}
+.intro h2{font-size:clamp(34px,5vw,72px)}
+.intro .lead{color:var(--mute);font-size:17px;max-width:46ch;margin-bottom:26px}
+.intro small{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px;margin-bottom:20px}
+.intro small svg{width:9px;height:18px}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+</style>
+<div class="wrap intro">
+  <h2 class="dsp rv">Une seule équipe pour faire exister votre marque.</h2>
+  <div class="rv"><small><svg aria-hidden="true"><use href="#cap"/></svg>Kioo veut dire miroir en swahili</small><p class="lead">Cinq profils venus de l'image, du web, de la vente, de la formation et du contenu. On construit l'image complète des marques, des artistes et des entrepreneurs, de la direction artistique au site, de la stratégie à la vente.</p><a class="btn out" href="#services">Tous nos services<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
+</div>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.pnl{position:relative;border-radius:var(--r);overflow:hidden;background:var(--pn);border:1px solid var(--line);display:flex;flex-direction:column}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);flex:1;min-height:440px}
+.split.rev{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.split.rev .paper{order:2}
+.paper{background:var(--paper);color:#151515;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.paper h3{font-size:clamp(22px,2.2vw,30px);font-weight:500;line-height:1.1;letter-spacing:-.02em;margin-top:14px}
+.paper p{font-size:14.5px;color:#4a4844}
+.pic{position:relative;overflow:hidden;min-height:260px;background:#111}
+.pic img{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.pnl:hover .pic img{transform:scale(1.05)}
+.glass{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 14px 14px 18px;border-radius:22px;background:rgba(30,30,34,.42);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px) saturate(1.3);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.glass small{display:block;width:100%;font-size:12.5px;color:rgba(255,255,255,.8)}
+.glass .row{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.ovl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72));}
+.cap1{position:absolute;left:0;right:0;bottom:0;padding:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.cap1 h3{font-size:clamp(22px,2.2vw,30px);font-weight:500;line-height:1.1;letter-spacing:-.02em;margin-top:12px}
+.cap1 p{color:rgba(255,255,255,.75);font-size:14px;margin-top:8px;max-width:38ch}
+.tall{min-height:440px}
+@media(max-width:980px){.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.split,.split.rev{grid-template-columns:1fr;min-height:0}.split.rev .paper{order:0}.pic{min-height:320px}.tall{min-height:420px}}
+</style>
+<style>
+.sg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sc{position:relative;aspect-ratio:3/4.2;border-radius:26px;overflow:hidden;border:1px solid var(--line);isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.sc img{position:absolute;inset:0;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.sc:hover img{transform:scale(1.06)}
+.sc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,.85))}
+.sc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc .n{font-size:12.5px;color:rgba(255,255,255,.75)}
+.sc h3{font-size:clamp(18px,1.5vw,21px);font-weight:500;line-height:1.15}
+.sc p{font-size:13px;color:rgba(255,255,255,.75);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc .circ{width:38px;height:38px}
+@media(max-width:1100px){.sg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.sc{padding:12px;border-radius:22px}.sc p{display:none}.sc .circ{display:none}}
+</style>
+<div class="wrap sg" id="homeServices"></div>
+
+<style>
+.wide{position:relative;margin-top:14px;border-radius:var(--r);overflow:hidden;min-height:clamp(440px,52vw,640px);border:1px solid var(--line);display:flex;align-items:flex-end;isolation:isolate}
+.wide>img{position:absolute;inset:0;z-index:-2}
+.wide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,18,20,.85),rgba(18,18,20,.2) 60%,transparent)}
+.wide .in{padding:clamp(22px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:100%;flex-wrap:wrap}
+.wide h2{font-size:clamp(32px,4.6vw,64px);max-width:13ch;margin-top:14px}
+.wide p{color:rgba(255,255,255,.75);max-width:44ch;margin-top:16px}
+.wide .row{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<div class="wrap"><div class="wide rv">
+  <img src="img/bars.jpg" alt="" loading="lazy">
+  <div class="in">
+    <div><span class="lab">Stratégie et vente</span><h2 class="dsp">Une stratégie qui devient des ventes.</h2><p>Stratégie marketing, closing et formation à la vente : on ne s'arrête pas à l'image, on vous aide à convertir.</p></div>
+    <div class="row"><span class="chip">Stratégie marketing</span><span class="chip">Closing</span><span class="chip">Formation</span><a class="circ" href="#services" aria-label="Voir les services"><svg><use href="#arw"/></svg></a></div>
+  </div>
+</div></div>
+
+<style>
+.anza{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0e1326}
+.anza .t{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:20px;justify-content:center}
+.anza .mark{display:flex;align-items:center;gap:12px;font:600 34px Poppins,sans-serif;letter-spacing:-.03em}
+.anza .mark i{width:44px;height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.35);display:grid;place-items:center;font:500 10px Poppins,sans-serif;color:var(--mute);font-style:normal}
+.anza p{color:#b4bbd3;max-width:44ch}
+.anza ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#cfd5e8;font-size:15px}
+.anza li{display:flex;gap:12px}
+.anza li::before{content:"";flex:none;width:6px;height:6px;margin-top:10px;border-radius:50%;background:#2BB4F2}
+.anza .pic{min-height:420px}
+@media(max-width:860px){.anza{grid-template-columns:1fr}}
+</style>
+<div class="wrap"><div class="anza rv">
+  <div class="t">
+    <span class="lab" style="align-self:flex-start;background:#0A35D6">Solution KIOO</span>
+    <div class="mark"><i>logo</i>Anza</div>
+    <p>L'application qui donne aux entrepreneurs ce qu'il faut pour se lancer, avec l'exigence d'une agence.</p>
+    <ul><li>Charte, bio et page de présentation de la marque</li><li>Séquenceur de stories, carrousels et posts</li><li>Outils pour démarrer : CRM, marketing, finances</li></ul>
+    <a class="btn" style="align-self:flex-start" href="https://www.anza.website/" target="_blank" rel="noopener">Découvrir Anza<span class="ar"><svg><use href="#arw"/></svg></span></a>
+  </div>
+  <div class="pic"><img src="img/prism.jpg" alt="" loading="lazy"></div>
+</div></div>
+
+<style>
+.sec{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:clamp(70px,9vw,120px) 0 28px}
+.sec h2{font-size:clamp(34px,5vw,72px)}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.mem{position:relative;aspect-ratio:3/4.3;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#111;cursor:pointer;padding:0;color:var(--ink);font:inherit;text-align:left;isolation:isolate}
+.mem img{position:absolute;inset:0;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9) brightness(.8)}
+.mem:hover img{transform:scale(1.06);filter:saturate(1.1) brightness(.95)}
+.mem::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.75))}
+.mem .ini{position:absolute;top:16px;left:16px;font:300 15px Poppins,sans-serif;letter-spacing:.1em;color:rgba(255,255,255,.85)}
+.mem .bt{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.mem .nm{display:block;font-size:clamp(17px,1.5vw,21px);font-weight:500;line-height:1.15}
+.mem .rl{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:4px}
+.mem .circ{width:38px;height:38px}
+.mem.soon{cursor:default}.mem.soon img{filter:saturate(.4) brightness(.45)}
+.mem img[src*=joseph],.mem img[src*=sekou]{object-position:50% 18%;filter:none}
+.todo{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,194,26,.16);border:1px solid rgba(255,194,26,.4);color:#FFC21A;font-size:11.5px}
+@media(max-width:1000px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.mem .circ{display:none}}
+</style>
+<div class="wrap"><div class="sec rv"><h2 class="dsp">Cinq regards,<br>un seul reflet.</h2><a class="btn out" href="#equipe">L'équipe<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
+<div class="team" id="homeTeam"></div></div>
+
+<style>
+.cta{position:relative;margin:clamp(70px,9vw,120px) 0 14px;border-radius:var(--r);overflow:hidden;min-height:420px;display:grid;place-items:center;text-align:center;border:1px solid var(--line);isolation:isolate;padding:40px 20px}
+.cta img{position:absolute;inset:0;z-index:-2}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(18,18,20,.55)}
+.cta h2{font-size:clamp(38px,6vw,92px);margin-bottom:28px}
+</style>
+<div class="wrap"><div class="cta rv"><img src="img/ring.jpg" alt="" loading="lazy"><div><h2 class="dsp">Parlons de<br>votre image.</h2><a class="btn" href="#contact">Démarrer un projet<span class="ar"><svg><use href="#arw"/></svg></span></a></div></div></div>
+</section>
+
+<style>
+.ph{position:relative;margin-top:86px;border-radius:var(--r);overflow:hidden;min-height:clamp(380px,48vw,560px);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.ph>img{position:absolute;inset:0;z-index:-2}
+.ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,18,20,.15),rgba(18,18,20,.78))}
+.ph .bar{position:absolute;top:0;left:0;right:0;background:rgba(24,24,27,.35);backdrop-filter:blur(8px)}
+.ph .in{padding:clamp(22px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ph h1{font-size:clamp(44px,7.5vw,112px)}
+.ph p{max-width:42ch;color:rgba(255,255,255,.8)}
+</style>
+
+<section class="view" data-view="services">
+<div class="wrap"><div class="ph"><img src="img/streaks.jpg" alt=""><div class="bar"><b>KIOO</b><span>Services</span></div><div class="in"><h1 class="dsp">On propose<br>vraiment tout.</h1><p>Chaque service se prend seul ou en formule complète, sur mesure, de l'idée au lancement puis chaque mois après.</p></div></div></div>
+<style>
+.svl{display:grid;gap:14px;margin-top:14px}
+.svl .split{min-height:400px}
+.svl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.svl li{height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid rgba(0,0,0,.14);font-size:13px;color:#2a2826}
+.svl .paper .btn{align-self:flex-start;background:#151515;color:var(--paper);height:50px}
+.svl .paper .btn .ar{background:var(--paper);color:#151515;width:36px;height:36px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.step{padding:22px;border-radius:24px;background:var(--pn);border:1px solid var(--line);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.step b{font-weight:500;font-size:20px}
+.step p{color:var(--mute);font-size:14px}
+.step span{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;color:var(--mute)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step{min-height:0}}
+</style>
+<div class="wrap svl" id="svcList"></div>
+<div class="wrap"><div class="sec rv"><h2 class="dsp">Comment on<br>travaille.</h2></div>
+<div class="steps rv">
+  <div class="step"><span>A</span><div><b>Échange</b><p>Un premier appel offert pour comprendre votre marque, vos objectifs et votre budget.</p></div></div>
+  <div class="step"><span>B</span><div><b>Maquette</b><p>Une première direction visuelle avant de lancer la production.</p></div></div>
+  <div class="step"><span>C</span><div><b>Création</b><p>Environ une semaine par réalisation, une fois tous les éléments reçus.</p></div></div>
+  <div class="step"><span>D</span><div><b>Lancement</b><p>Mise en ligne, réseaux et communication, on lance avec vous.</p></div></div>
+  <div class="step"><span>E</span><div><b>Suivi</b><p>Une formule mensuelle pour faire vivre et grandir la marque.</p></div></div>
+</div>
+<div style="height:14px"></div></div>
+</section>
+
+<section class="view" data-view="media">
+<div class="wrap"><div class="ph"><img src="img/orb.jpg" alt=""><div class="bar"><b>KIOO</b><span>Média</span></div><div class="in"><h1 class="dsp">Voix, marques<br>et projets.</h1><p>Le podcast, les marques portées par l'équipe et les réalisations web.</p></div></div></div>
+<style>
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:clamp(56px,7vw,96px) 0 22px}
+.mh h2{font-size:clamp(30px,4.2vw,58px)}
+.mh p{color:var(--mute);max-width:46ch;margin-top:12px}
+.pump{position:relative;border-radius:var(--r);overflow:hidden;min-height:clamp(420px,46vw,600px);border:1px solid var(--line);display:flex;align-items:flex-end;isolation:isolate}
+.pump>img{position:absolute;inset:0;z-index:-2}
+.pump::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,18,20,.85),rgba(18,18,20,.1) 65%)}
+.pump .in{padding:clamp(22px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;width:100%;flex-wrap:wrap}
+.pump h3{font-size:clamp(40px,6vw,88px);font-weight:300;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin-top:14px}
+.pump p{color:rgba(255,255,255,.75);margin-top:14px;max-width:40ch}
+.doy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px}
+.doy .paper{border-radius:var(--r);min-height:320px}
+.doy .paper h3{font-size:clamp(28px,3.4vw,46px);font-weight:300;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.doy .paper p{font-size:15.5px;max-width:52ch}
+.dl{display:grid;gap:10px}
+.webs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.web{border-radius:var(--r);overflow:hidden;background:var(--pn);border:1px solid var(--line);display:flex;flex-direction:column}
+.web .shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+.web .shot img{object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.web:hover .shot img{transform:scale(1.04)}
+.web .m{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 18px 18px 22px}
+.web h3{font-size:19px;font-weight:500}
+.web p{color:var(--mute);font-size:14px}
+.also{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.also a{height:42px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line2);font-size:14px;transition:background .3s,color .3s}
+.also a:hover{background:var(--paper);color:#121212}
+@media(max-width:900px){.doy,.webs{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <style>
+  .pp{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000}
+  .pp .t{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;background:radial-gradient(60% 50% at 80% 30%,rgba(44,200,182,.14),transparent 70%),#000}
+  .pp .t img{width:min(300px,70%);height:auto;object-fit:contain}
+  .pp .t p{color:rgba(255,255,255,.78);max-width:40ch}
+  .pp .t q{display:block;font-weight:300;font-size:clamp(20px,2vw,26px);line-height:1.3;color:#fff;quotes:none}
+  .pp .acts{display:flex;flex-wrap:wrap;gap:8px}
+  .pp .acts .btn.out{border-color:rgba(255,255,255,.25)}
+  .pv{position:relative;min-height:360px;background:#0b0b0d}
+  .pv .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--mute)}
+  .pv .fb a{display:inline-flex;align-items:center;gap:12px;margin-top:16px;height:54px;padding:0 22px;border-radius:999px;background:#fff;color:#111;font-weight:500}
+  .pv .fb svg{width:22px;height:22px}
+  .pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+  .eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+  .ep{border-radius:24px;overflow:hidden;background:var(--pn);border:1px solid var(--line)}
+  .ep .th{position:relative;aspect-ratio:16/9;background:#000}
+  .ep .th img{position:absolute;inset:0}
+  .ep .th::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 7l8 5-8 5z' fill='%23111'/></svg>") center/24px no-repeat;transition:transform .3s}
+  .ep:hover .th::after{transform:scale(1.1)}
+  .ep h3{font-size:16px;font-weight:500;padding:14px 16px 16px;line-height:1.35}
+  @media(max-width:860px){.pp{grid-template-columns:1fr}.eps{grid-template-columns:1fr}}
+  </style>
+  <div class="mh"><div><span class="lab" style="background:#14968a">Podcast</span><h2 class="dsp" style="margin-top:12px">Pump média.</h2><p>Le podcast porté par un membre de l'équipe KIOO.</p></div></div>
+  <div class="pp rv">
+    <div class="t">
+      <img src="img/pump-logo.png" alt="PUMP. média">
+      <div><q>Puzzle de mots et de pensées.</q><p style="margin-top:14px">Des conversations sans filtre avec celles et ceux qui créent, entreprennent, réussissent ou se relèvent : culture, ambition, choix de vie et parcours.</p></div>
+      <div class="acts"><a class="btn" href="https://www.youtube.com/@PUMP.m%C3%A9dia" target="_blank" rel="noopener">YouTube<span class="ar"><svg><use href="#arw"/></svg></span></a><a class="btn out" href="https://www.instagram.com/pumppodcast_/" target="_blank" rel="noopener">Instagram<span class="ar"><svg><use href="#arw"/></svg></span></a></div>
+    </div>
+    <div class="pv">
+      <div class="fb"><div>Les derniers épisodes de Pump<br><a href="https://www.youtube.com/@PUMP.m%C3%A9dia/videos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z" fill="currentColor"/></svg>Voir les vidéos</a></div></div>
+      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUIItmNWtbf8GGaMazOxmd-A" title="Derniers épisodes de Pump" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="eps" id="eps"></div>
+
+  <div class="mh"><div><span class="lab">Marque</span><h2 class="dsp" style="margin-top:12px">Depend of Yourself.</h2></div></div>
+  <div class="doy rv">
+    <div class="paper"><div><span class="lab">DOY</span><h3 style="margin-top:14px">La plateforme mode inclusive.</h3></div><p>Défilés, Casting DOY Tour et formation. DOY met en lumière des profils qui n'ont pas besoin d'être connus pour monter sur scène. La communication et l'image sont portées par l'équipe KIOO.</p></div>
+    <div class="dl">
+      <a class="lk" href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener"><div><b>Instagram</b><span>@doy.officiel</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+      <a class="lk" href="https://sekou2206.github.io/doy-site/" target="_blank" rel="noopener"><div><b>Site DOY</b><span>La plateforme</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+      <a class="lk" href="https://sekou2206.github.io/DOY-FORMATION/" target="_blank" rel="noopener"><div><b>DOY Formation</b><span>Cours et ebooks</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+    </div>
+  </div>
+
+  <div class="mh"><div><span class="lab" style="background:#0A35D6">Application</span><h2 class="dsp" style="margin-top:12px">Anza.</h2><p>L'application des entrepreneurs, conçue par l'équipe.</p></div></div>
+  <a class="pump rv" href="https://www.anza.website/" target="_blank" rel="noopener"><img src="img/prism.jpg" alt=""><div class="in"><div><span class="lab" style="background:#0A35D6">Solution KIOO</span><h3>Anza</h3><p>Charte, bio, page de présentation, séquenceur de stories et outils pour démarrer.</p></div><span class="circ"><svg><use href="#arw"/></svg></span></div></a>
+
+  <div class="mh"><div><span class="lab">Web</span><h2 class="dsp" style="margin-top:12px">Sites réalisés.</h2><p>Une sélection des sites livrés par l'équipe.</p></div></div>
+  <div class="webs" id="webs"></div>
+  <div class="also" id="also"></div>
+  <div style="height:90px"></div>
+</div>
+</section>
+
+<section class="view" data-view="equipe">
+<div class="wrap"><div class="ph"><img src="img/ring.jpg" alt=""><div class="bar"><b>KIOO</b><span>Équipe</span></div><div class="in"><h1 class="dsp">Cinq membres,<br>cinq métiers.</h1><p>Touchez un profil pour ouvrir son CV professionnel.</p></div></div></div>
+<div class="wrap" style="padding:14px 0 90px"><div class="team" id="teamGrid"></div></div>
+</section>
+
+<section class="view" data-view="contact">
+<div class="wrap"><div class="ph"><img src="img/nodes.jpg" alt=""><div class="bar"><b>KIOO</b><span>Contact</span></div><div class="in"><h1 class="dsp">Parlons de<br>votre image.</h1><p>Dites nous où vous en êtes. On revient vers vous sous 48 heures avec une première direction.</p></div></div></div>
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:14px;padding:14px 0 90px}
+form{border-radius:var(--r);background:var(--paper);color:#151515;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:8px;font-size:13.5px;color:#55524d}
+input,textarea{width:100%;min-height:54px;padding:14px 18px;border-radius:18px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#151515;font:16px Poppins,sans-serif}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#151515}
+.pk{display:flex;flex-wrap:wrap;gap:8px}
+.pk label{display:block}
+.pk input{position:absolute;opacity:0;pointer-events:none}
+.pk span{display:inline-flex;align-items:center;height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(0,0,0,.16);color:#222;font-size:14px;cursor:pointer;transition:all .25s}
+.pk input:checked+span{background:#151515;color:var(--paper);border-color:#151515}
+.pk input:focus-visible+span{outline:2px solid #2BB4F2;outline-offset:2px}
+form .btn{background:#151515;color:var(--paper);justify-self:start}
+form .btn .ar{background:var(--paper);color:#151515}
+.done{display:none;padding:18px;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.1)}
+.done.on{display:block}
+.done pre{white-space:pre-wrap;font:14px/1.6 Poppins,sans-serif;color:#55524d;margin:10px 0 14px}
+.side{display:grid;gap:14px;align-content:start}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 18px 20px 22px;border-radius:24px;background:var(--pn);border:1px solid var(--line)}
+.lk b{display:block;font-weight:500}
+.lk span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.cg{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+</style>
+<div class="wrap cg">
+  <form id="form" novalidate>
+    <label>Nom ou marque<input name="nom" autocomplete="name"></label>
+    <label>Email ou WhatsApp<input name="contact"></label>
+    <div class="full" style="font-size:13.5px;color:#55524d">Ce dont vous avez besoin</div>
+    <div class="pk full" id="pk"></div>
+    <label class="full">Votre projet<textarea name="msg" placeholder="Votre activité, vos objectifs, vos délais"></textarea></label>
+    <button class="btn" type="submit">Préparer ma demande<span class="ar"><svg><use href="#arw"/></svg></span></button>
+    <div class="done full" id="done" role="status"><b>Votre demande est prête.</b><pre id="recap"></pre><button class="btn" type="button" id="copy" style="height:46px">Copier le message<span class="ar" style="width:32px;height:32px"><svg><use href="#arw"/></svg></span></button></div>
+  </form>
+  <div class="side">
+    <a class="lk" href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener"><div><b>DOY</b><span>@doy.officiel</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+    <a class="lk" href="https://www.youtube.com/@PUMP.m%C3%A9dia" target="_blank" rel="noopener"><div><b>Pump média</b><span>YouTube</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+    <a class="lk" href="https://www.anza.website/" target="_blank" rel="noopener"><div><b>Anza</b><span>anza.website</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+    <a class="lk" href="https://scproject.tech/" target="_blank" rel="noopener"><div><b>SC Project</b><span>scproject.tech</span></div><span class="circ"><svg><use href="#arw"/></svg></span></a>
+  </div>
+</div>
+</section>
+</main>
+
+<style>
+.foot{margin-top:0;padding:0 0 18px}
+.foot .in{border-radius:var(--r);background:var(--pn);border:1px solid var(--line);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.5fr));gap:30px}
+.foot .lockup{display:flex;align-items:center;gap:18px;font:900 clamp(48px,7vw,96px)/1 Unbounded,sans-serif;letter-spacing:-.04em}
+.foot .lockup svg{width:clamp(30px,4vw,52px);height:clamp(62px,8.4vw,108px)}
+.foot p{color:var(--mute);margin-top:18px;max-width:34ch}
+.foot nav{display:grid;gap:8px;align-content:start}
+.foot nav a{color:var(--mute)}.foot nav a:hover{color:var(--ink)}
+.foot small{grid-column:1/-1;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:760px){.foot .in{grid-template-columns:1fr 1fr}.foot .in>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="foot"><div class="wrap"><div class="in">
+  <div><div class="lockup"><svg aria-hidden="true"><use href="#cap"/></svg>KIOO</div><p>On ne crée pas votre image. On la révèle.</p></div>
+  <nav aria-label="Pages"><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#media">Média</a><a href="#equipe">Équipe</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Réseaux"><a href="https://www.instagram.com/doy.officiel/" target="_blank" rel="noopener">DOY</a><a href="https://www.instagram.com/pumppodcast_/" target="_blank" rel="noopener">Pump Podcast</a><a href="https://www.anza.website/" target="_blank" rel="noopener">Anza</a><a href="https://scproject.tech/" target="_blank" rel="noopener">SC Project</a></nav>
+  <small>KIOO, agence créative. Kioo signifie miroir en swahili. © <span id="yr"></span></small>
+</div></div></footer>
+
+<style>
+.cv{position:fixed;inset:0;z-index:100;display:none}
+.cv.on{display:block}
+.cv .veil{position:absolute;inset:0;background:rgba(10,10,12,.7);backdrop-filter:blur(12px);animation:fd .4s}
+.cv .panel{position:absolute;inset:clamp(8px,2vw,24px);max-width:1180px;margin:0 auto;border-radius:var(--r);overflow:hidden;background:var(--pn);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);animation:sl .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes fd{from{opacity:0}}
+@keyframes sl{from{transform:translateY(30px);opacity:0}}
+.cvp{position:relative;overflow:hidden;isolation:isolate}
+.cvp img{position:absolute;inset:0;object-position:50% 20%}
+.cvp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.cvp .big{position:absolute;left:22px;bottom:18px;z-index:1;font:300 clamp(60px,9vw,130px)/.85 Poppins,sans-serif;letter-spacing:-.05em;color:rgba(255,255,255,.9)}
+.cvr{overflow-y:auto;display:flex;flex-direction:column}
+.cvr .bar{position:sticky;top:0;background:var(--pn);z-index:2}
+.cvc{padding:clamp(22px,3.5vw,44px);display:flex;flex-direction:column;gap:26px;flex:1}
+.cvc h2{font-size:clamp(40px,5.6vw,84px)}
+.cvc .role{color:var(--mute);margin-top:12px;font-size:16px}
+.cvc .ab{font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:#e4e0d8;max-width:40ch}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.hl a,.hl div{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:18px;border-radius:22px;background:var(--paper);color:#151515}
+.hl b{font-weight:500;font-size:18px;line-height:1.2}
+.hl span{font-size:13.5px;color:#5a5650}
+.hl .circ{background:#151515;color:var(--paper);width:38px;height:38px;align-self:flex-end}
+.cvl{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--paper);color:#151515;cursor:pointer;display:grid;place-items:center}
+@media(max-width:820px){.cv .panel{grid-template-columns:1fr;overflow-y:auto;display:block}.cvp{height:52vh}.cvr{overflow:visible}}
+</style>
+<div class="cv" id="cv" role="dialog" aria-modal="true" aria-labelledby="cvN">
+  <div class="veil" data-close></div>
+  <div class="panel">
+    <button class="x" data-close aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="cvp"><img id="cvI" alt=""><span class="big" id="cvIni"></span></div>
+    <div class="cvr"><div class="bar"><b>KIOO</b><span id="cvL"></span></div><div class="cvc" id="cvB"></div></div>
+  </div>
+</div>
+
+
+<script>
+{
+const AR='<span class="circ"><svg><use href="#arw"/></svg></span>';
+const SV=[
+{t:'Direction artistique',l:'Image',d:'Moodboards, shootings photo et vidéo, motion design : des images à la hauteur de votre marque.',i:'aperture.jpg',x:['Moodboards','Shootings photo','Tournages vidéo','Motion design','Visuels réseaux','Suivi de production']},
+{t:'Logo et identité visuelle',l:'Identité',d:'Un logo, une palette, des typographies et des règles claires. Une marque qu\'on reconnaît au premier regard.',i:'ribs.jpg',x:['Logo','Palette et typographies','Brand book','Supports print','Refonte de marque','Cartes de visite']},
+{t:'Création de sites web',l:'Web',d:'Des sites qui marquent et qui vendent : vitrines, boutiques en ligne, plateformes sur mesure et expériences 3D.',i:'streaks.jpg',x:['Sites vitrines','Boutiques en ligne','Plateformes sur mesure','Expériences 3D','SEO et performance','Maintenance']},
+{t:'Casting et événements',l:'Casting',d:'Casting, défilés, lancements et événements de marque, de la sélection à la coordination le jour J.',i:'spot.jpg',x:['Casting','Défilés','Lancements','Événements de marque','Coordination']},
+{t:'Accompagnement web',l:'Réseaux',d:'On fait vivre votre présence en ligne chaque mois : réseaux sociaux, contenus, suivi et évolution du site.',i:'feed.jpg',x:['Gestion des réseaux','Calendrier éditorial','Création de contenus','Suivi du site','Rapports mensuels','Formule mensuelle']},
+{t:'Stratégie marketing et closing',l:'Vente',d:'Une stratégie claire, des offres qui convertissent et un closing qui transforme les prospects en clients.',i:'bars.jpg',x:['Stratégie marketing','Offres et tunnel de vente','Closing','Scripts d\'appel','Formation à la vente']},
+{t:'Mise en relation',l:'Réseau',d:'Le bon contact pour chaque besoin : automobile, prestataires, collaborations de marques et partenariats.',i:'nodes.jpg',x:['Automobile','Prestataires de services','Collaborations de marques','Partenariats','Réseau international']},
+{t:'Formations professionnelles',l:'Formation',d:'Des formations simples et concrètes pour gagner en autonomie sur le digital et la vente.',i:'ring.jpg',x:['Réseaux sociaux','Création de site','Outils numériques','Vente et closing','Cybersécurité']},
+{t:'Automatisation et outils',l:'Outils',d:'On connecte vos outils pour gagner du temps : CRM, facturation, notifications et tableaux de bord.',i:'prism.jpg',x:['Workflows n8n','Make et Zapier','CRM sur mesure','Facturation','Connexions API','Tableaux de bord']},
+{t:'Podcast et contenus audio',l:'Audio',d:'Du concept à la diffusion, avec l\'expérience de Pump, le podcast de l\'équipe.',i:'orb.jpg',x:['Concept','Captation','Montage','Habillage sonore','Diffusion','Extraits vidéo']}
+];
+const PUMP=[];
+const WB=[
+{n:'SAUTI Studio',d:'Studio de marque entre Paris et Abidjan',i:'web-sautistudio.jpg',u:'https://sekou2206.github.io/SAUTIFLAT/'},
+{n:'Lolashark',d:'Grillz sur mesure, expérience 3D',i:'web-lolashark.jpg',u:'https://sekou2206.github.io/lolashark/'},
+{n:'Bellelux Hair',d:'Perruques et bijoux en ligne',i:'web-bellelux.jpg',u:'https://sekou2206.github.io/BELLELUXHAIR/'}
+];
+const AL=[['Clevart','https://www.clevart.online/'],['Ascenda','https://ascenda-management.com/'],['Dimitri Dollou','https://www.dimitridollou.com/'],['Kolo','https://www.koloaccessories.com'],['Kùkùé','https://kukueci.com/'],['Arkiva','https://arkivadigital.com/'],['SAUTI','https://sekou2206.github.io/SAU/']];
+const TM=[
+{id:'sekou',n:'Sekou Camara',ini:'',photo:1,i:'sekou.jpg',l:'Web et tech',h:'Fondateur de SC Project',
+a:'Il a commencé en Côte d\'Ivoire en vendant des sites web. Aujourd\'hui, il conçoit des sites, des identités et des automatisations pour des marques en Afrique, en Europe et en Amérique.',
+e:[['Fondateur de SC Project','Sites web, identité visuelle et automatisation.','https://scproject.tech/'],['Cocréateur d\'Anza','L\'application des entrepreneurs.','https://www.anza.website/']],
+k:[['SC Project','https://scproject.tech/']]},
+{id:'joseph',n:'Joseph Nyele',ini:'',photo:1,i:'joseph.jpg',l:'Direction artistique',h:'Fondateur et directeur artistique de DOY',
+a:'Directeur artistique, coach, organisateur d\'événements de mode et scout. Avec DOY, il offre aux profils repérés en casting l\'expérience d\'une Fashion Week, sans avoir besoin d\'être connus.',
+e:[['Fondateur de DOY','Plateforme mode inclusive, événements et communauté.','https://www.instagram.com/doy.officiel/'],['Casting DOY Tour','Cinq ans de casting, avec de nouvelles villes à l\'international.',''],['DOY Formation','Cours, ebooks et accompagnement.','https://sekou2206.github.io/DOY-FORMATION/']],
+k:[['Instagram DOY','https://www.instagram.com/doy.officiel/'],['DOY Formation','https://sekou2206.github.io/DOY-FORMATION/']]},
+{id:'m3',n:'À préciser',ini:'',i:'ribs.jpg',h:'Profil à venir',soon:1},
+{id:'m4',n:'À préciser',ini:'',i:'ring.jpg',h:'Profil à venir',soon:1},
+{id:'m5',n:'À préciser',ini:'',i:'orb.jpg',h:'Profil à venir',soon:1}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+$('#svcList').innerHTML=SV.map((s,k)=>`<div class="pnl rv"><div class="bar"><b>KIOO</b><span>${esc(s.l)}</span></div><div class="split${k%2?' rev':''}"><div class="paper"><div><span class="lab">${esc(s.l)}</span><h3>${esc(s.t)}</h3><p style="margin-top:12px">${esc(s.d)}</p></div><ul>${s.x.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="#contact" data-pick="${esc(s.t)}">Demander ce service<span class="ar"><svg><use href="#arw"/></svg></span></a></div><div class="pic"><img src="img/${s.i}" alt="" loading="lazy"></div></div></div>`).join('');
+$('#webs').innerHTML=WB.map(w=>`<a class="web rv" href="${esc(w.u)}" target="_blank" rel="noopener"><div class="shot"><img src="img/${w.i}" alt="Page d'accueil du site ${esc(w.n)}" loading="lazy"></div><div class="m"><div><h3>${esc(w.n)}</h3><p>${esc(w.d)}</p></div>${AR}</div></a>`).join('');
+$('#eps').innerHTML=PUMP.map(v=>`<a class="ep" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"></div><h3>${esc(v.t)}</h3></a>`).join('');
+if(/claude|anthropic/.test(location.hostname)){const f=document.querySelector('.pv iframe');if(f)f.remove()}
+$('#also').innerHTML=AL.map(a=>`<a href="${esc(a[1])}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('');
+$('#homeServices').innerHTML=SV.map((v,k)=>`<a class="sc rv" href="#services"><img src="img/${v.i}" alt="" loading="lazy"><div class="top"><span class="lab">${esc(v.l)}</span><span class="n">${k+1<10?'0'+(k+1):k+1}</span></div><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div><h3>${esc(v.t)}</h3><p>${esc(v.d.split(' : ')[0].split('.')[0])}</p></div>${AR}</div></a>`).join('');
+const mem=m=>m.soon?`<div class="mem rv soon"><img src="img/${m.i}" alt="" loading="lazy"><span class="bt"><span><span class="nm">${esc(m.n)}</span><span class="rl">${esc(m.h)}</span></span></span></div>`:`<button type="button" class="mem rv" data-id="${m.id}"><img src="img/${m.i}" alt="" loading="lazy"><span class="ini">${esc(m.ini)}</span><span class="bt"><span><span class="nm">${esc(m.n)}</span><span class="rl">${esc(m.h)}</span></span>${AR}</span></button>`;
+$('#homeTeam').innerHTML=TM.map(mem).join('');
+$('#teamGrid').innerHTML=TM.map(mem).join('');
+$('#pk').innerHTML=SV.map((s,i)=>`<label><input type="checkbox" name="svc" value="${esc(s.t)}"><span>${esc(s.t)}</span></label>`).join('');
+const cv=$('#cv');let last=null;
+const openCV=id=>{const m=TM.find(x=>x.id===id);if(!m||m.soon)return;last=document.activeElement;$('#cvI').src='img/'+m.i;$('#cvI').alt=m.n;$('#cvIni').textContent=m.photo?'':m.ini;$('#cvL').textContent=m.l;
+$('#cvB').innerHTML=`<div><span class="lab">${esc(m.l)}</span><h2 class="dsp" id="cvN" style="margin-top:14px">${esc(m.n)}</h2><p class="role">${esc(m.h)}</p></div><p class="ab">${esc(m.a)}</p><div class="hl">${m.e.map(x=>x[2]?`<a href="${esc(x[2])}" target="_blank" rel="noopener"><span><b>${esc(x[0])}</b><br><span>${esc(x[1])}</span></span><span class="circ"><svg><use href="#arw"/></svg></span></a>`:`<div><span><b>${esc(x[0])}</b><br><span>${esc(x[1])}</span></span></div>`).join('')}</div><div class="cvl">${m.k.map(x=>`<a class="btn" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}<span class="ar"><svg><use href="#arw"/></svg></span></a>`).join('')}</div>`;
+cv.classList.add('on');document.body.style.overflow='hidden';cv.querySelector('.x').focus()};
+const closeCV=()=>{cv.classList.remove('on');document.body.style.overflow='';if(last)last.focus()};
+document.addEventListener('click',e=>{const m=e.target.closest('.mem');if(m){openCV(m.dataset.id);return}if(e.target.closest('[data-close]')){closeCV();return}const p=e.target.closest('[data-pick]');if(p){const b=[...document.querySelectorAll('#pk input')].find(i=>i.value===p.dataset.pick);if(b)b.checked=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cv.classList.contains('on'))closeCV()});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});
+const reveal=()=>document.querySelectorAll('.view.on .rv:not(.on)').forEach(el=>io.observe(el));
+const sky={run:false};
+const views=['accueil','services','media','equipe','contact'];
+const route=()=>{if(cv.classList.contains('on')){cv.classList.remove('on');document.body.style.overflow=''}let h=location.hash.slice(1)||'accueil';if(!views.includes(h))h='accueil';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===h));document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));$('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'instant'});sky.run=h==='accueil';reveal()};
+$('#burger').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const s=f.getAll('svc');$('#recap').textContent=`Bonjour KIOO,\n\nNom ou marque : ${f.get('nom')||''}\nContact : ${f.get('contact')||''}\nServices : ${s.length?s.join(', '):'à définir ensemble'}\n\n${f.get('msg')||''}`;$('#done').classList.add('on')});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#recap').textContent);$('#copy').firstChild.textContent='Message copié'}catch(err){$('#copy').firstChild.textContent='Sélectionnez le texte'}});
+$('#yr').textContent=new Date().getFullYear();
+
+const cvs=$('#sky');const gl=cvs.getContext('webgl',{antialias:false});
+const mk=document.createElement('canvas');const mc=mk.getContext('2d');
+let px=0,py=0,tx=0,ty=0;
+cvs.parentElement.addEventListener('pointermove',e=>{const r=cvs.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+if(gl){
+const fs=`precision mediump float;uniform vec2 R;uniform float T;uniform vec2 P;uniform sampler2D M;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.02;a*=.5;}return v;}
+vec3 sp(float x){x=clamp(x,0.,1.)*5.;vec3 a=vec3(.78,.09,.11),b=vec3(.95,.33,.11),c=vec3(1.,.76,.10),d=vec3(.96,.94,.90),e=vec3(.17,.71,.95),f=vec3(.04,.21,.84);
+if(x<1.)return mix(a,b,x);if(x<2.)return mix(b,c,x-1.);if(x<3.)return mix(c,d,x-2.);if(x<4.)return mix(d,e,x-3.);return mix(e,f,x-4.);}
+void main(){vec2 st=gl_FragCoord.xy/R;vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;float t=T*.12;
+float m=texture2D(M,st).r;
+vec2 q=vec2(fb(uv*1.6+vec2(t,0.)),fb(uv*1.6+vec2(5.2,-t)));
+float w=fb(uv*1.3+q*2.2+P*.6);
+float ci=.5+.5*sin(uv.x*1.5+w*4.+T*.35);
+vec3 c=sp(ci);
+float sheen=pow(.5+.5*sin(w*16.+T*.8+uv.y*4.),22.);
+vec3 inside=c*(.82+.35*w)+vec3(1.)*sheen*.35;
+vec3 bg=vec3(.118,.118,.13)*(.9+.2*fb(uv*2.+t));
+vec3 col=mix(bg,inside,m);
+col*=1.-.25*dot(uv*.8,uv*.8);
+col+=(h(gl_FragCoord.xy+fract(T*7.))-.5)*.035;
+gl_FragColor=vec4(col,1.);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uP=gl.getUniformLocation(pr,'P');
+const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+['TEXTURE_MIN_FILTER','TEXTURE_MAG_FILTER'].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,gl[k],gl.LINEAR));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const drawMask=()=>{const W=cvs.width,H=cvs.height;mk.width=W;mk.height=H;mc.fillStyle='#000';mc.fillRect(0,0,W,H);
+const narrow=W/H<1.05;let fs2,ch,cw,gap,tw,x0,yc;const font=f=>`900 ${f}px Unbounded, Poppins, sans-serif`;
+if(!narrow){fs2=Math.min(W*.2,H*.42);mc.font=font(fs2);if('letterSpacing' in mc)mc.letterSpacing=(-fs2*.04)+'px';tw=mc.measureText('KIOO').width;ch=fs2*1.18;cw=ch*72/150;gap=fs2*.22;let tot=cw+gap+tw;if(tot>W*.86){const k=W*.86/tot;fs2*=k;mc.font=font(fs2);if('letterSpacing' in mc)mc.letterSpacing=(-fs2*.04)+'px';tw=mc.measureText('KIOO').width;ch=fs2*1.18;cw=ch*72/150;gap=fs2*.22;tot=cw+gap+tw}x0=(W-tot)/2;yc=H*.42;cap(x0,yc-ch/2,ch);mc.fillStyle='#fff';mc.textBaseline='middle';mc.fillText('KIOO',x0+cw+gap,yc+fs2*.04)}
+else{fs2=W*.25;mc.font=font(fs2);if('letterSpacing' in mc)mc.letterSpacing=(-fs2*.04)+'px';tw=mc.measureText('KIOO').width;if(tw>W*.86){fs2*=W*.86/tw;mc.font=font(fs2);if('letterSpacing' in mc)mc.letterSpacing=(-fs2*.04)+'px';tw=mc.measureText('KIOO').width}ch=Math.min(H*.26,fs2*1.6);cw=ch*72/150;yc=H*.19;cap((W-cw)/2,yc,ch);mc.fillStyle='#fff';mc.textBaseline='top';mc.fillText('KIOO',(W-tw)/2,yc+ch+fs2*.18)}
+gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mk)};
+const cap=(x,y,h)=>{const w=h*72/150,s=h/150;mc.fillStyle='#fff';mc.beginPath();if(mc.roundRect)mc.roundRect(x,y,w,h,w/2);else mc.rect(x,y,w,h);mc.fill();mc.fillStyle='#000';mc.beginPath();mc.arc(x+36*s,y+44*s,20*s,0,7);mc.fill();mc.strokeStyle='#000';mc.lineWidth=4.5*s;mc.beginPath();mc.arc(x+36*s,y+106*s,18*s,0,7);mc.stroke()};
+const size=()=>{const k=Math.min(devicePixelRatio,1.5)*.75;cvs.width=Math.max(2,cvs.clientWidth*k|0);cvs.height=Math.max(2,cvs.clientHeight*k|0);gl.viewport(0,0,cvs.width,cvs.height);drawMask()};
+const ro=new ResizeObserver(size);ro.observe(cvs);
+(document.fonts?document.fonts.load('900 100px Unbounded'):Promise.resolve()).catch(()=>{}).then(size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;const t0=performance.now();
+const loop=now=>{requestAnimationFrame(loop);if(!sky.run||document.hidden)return;px+=(tx-px)*.05;py+=(ty-py)*.05;gl.uniform2f(uR,cvs.width,cvs.height);gl.uniform1f(uT,still?12:(now-t0)/1000);gl.uniform2f(uP,px,-py);gl.drawArrays(gl.TRIANGLES,0,3)};
+requestAnimationFrame(loop)}}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
